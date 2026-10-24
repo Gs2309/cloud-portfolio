@@ -1,2 +1,2 @@
 # cloud-portfolio
-My Python (Flask) based portfolio webapp
+Python (Flask) based Portfolio Webapp
