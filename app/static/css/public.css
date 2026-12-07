@@ -5550,3 +5550,11 @@ html[data-theme="dark"] .hero-content h1 span {
         padding-right: 22px;
     }
 }
+
+
+/* HOMEPAGE: hide the four feature tiles while preserving their layout space.
+   This keeps the hero height and footer positioning unchanged. */
+.home-page .hero-highlights {
+    visibility: hidden;
+    pointer-events: none;
+}
