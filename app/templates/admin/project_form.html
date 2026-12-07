@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ "Edit" if project else "Add" }} Project | GAGAN</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin-dashboard.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin-projects.css') }}">
+</head>
+
+<body>
+<div class="dashboard-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <span>GS</span>
+            <button id="sidebar-toggle" aria-label="Collapse sidebar">‹</button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('admin.dashboard') }}" class="nav-link">
+                <span>▦</span><span class="nav-label">Overview</span>
+<a href="{{ url_for('admin.profile') }}" class="nav-link">
+    <span>♙</span><span class="nav-label">Profile</span>
+</a>
+<a href="{{ url_for('admin.skills') }}" class="nav-link">
+    <span>◇</span><span class="nav-label">Skills</span>
+</a>
+            <a href="{{ url_for('admin.projects') }}" class="nav-link active">
+                <span>▤</span><span class="nav-label">Projects</span>
+
+
+            <a href="#" class="nav-link">
+    <span>✧</span><span class="nav-label">Certifications</span>
+</a>
+
+<a href="{{ url_for('admin.journals') }}" class="nav-link">
+    <span>▧</span><span class="nav-label">Tech Journals</span>
+</a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>●</span><span class="nav-label">Admin Portal</span>
+        </div>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <div class="page-heading">
+                <h2>{{ "Edit Project" if project else "Add New Project" }}</h2>
+            </div>
+
+            <div class="topbar-right">
+                <div class="location-time">
+                    <div class="location-display">
+                        <span class="location-icon">◎</span>
+                        <span id="location">Detecting location...</span>
+                    </div>
+                    <div class="date-time">
+                        <span id="clock">--:--</span>
+                        <span id="date">Loading date...</span>
+                    </div>
+                </div>
+                <div class="admin-account">
+                    <span class="admin-avatar">G</span><span>Admin</span>
+                </div>
+                <a href="{{ url_for('auth.logout') }}" class="logout-link">Logout</a>
+            </div>
+        </header>
+
+        <section class="dashboard-content projects-content">
+            <div class="projects-heading">
+                <div>
+                    <h1>{{ "Edit Project" if project else "Add New Project" }}</h1>
+                    <p>Enter the project details for your professional portfolio.</p>
+                </div>
+                <a href="{{ url_for('admin.projects') }}" class="project-secondary-button">
+                    ← Back to Projects
+                </a>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="project-messages">
+                        {% for category, message in messages %}
+                            <div class="project-message {{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <form class="project-form"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="form-field">
+                    <label for="title">Project Title *</label>
+                    <input type="text" id="title" name="title"
+                           maxlength="150" required
+                           value="{{ project.title if project else '' }}"
+                           placeholder="e.g. Multi-Cloud Infrastructure Platform">
+                </div>
+
+                <div class="form-field">
+                    <label for="description">Short Description *</label>
+                    <textarea id="description" name="description"
+                              rows="4" required
+                              placeholder="Briefly explain the project and its purpose.">{{ project.description if project else '' }}</textarea>
+                </div>
+
+                <div class="form-field">
+                    <label for="tech_stack">Tools & Technologies</label>
+                    <textarea id="tech_stack" name="tech_stack" rows="3"
+                              placeholder="Jenkins, Terraform, Ansible, Docker, Kubernetes, AWS, Azure">{{ project.tech_stack if project and project.tech_stack else '' }}</textarea>
+                    <small>Separate technologies with commas.</small>
+                </div>
+
+                <div class="form-field">
+                    <label for="url">Project URL</label>
+                    <input type="url" id="url" name="url"
+                           value="{{ project.url if project and project.url else '' }}"
+                           placeholder="https://github.com/...">
+                    <small>GitHub, live demo, documentation or another relevant link.</small>
+                </div>
+
+                <div class="form-field">
+                    <label for="thumbnail">Project Thumbnail / Diagram</label>
+                    <input type="file" id="thumbnail" name="thumbnail"
+                           accept=".png,.jpg,.jpeg,.webp,.gif">
+                    <small>Accepted: PNG, JPG, JPEG, WEBP, GIF. Maximum upload size: 10 MB.</small>
+
+                    {% if project and project.thumbnail %}
+                        <div class="current-thumbnail">
+                            <p>Current image:</p>
+                            <img src="{{ url_for('admin.project_upload', filename=project.thumbnail) }}"
+                                 alt="Current project thumbnail">
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="form-field">
+                    <label for="display_order">Display Order</label>
+                    <input type="number" id="display_order" name="display_order"
+                           value="{{ project.display_order if project else 0 }}">
+                    <small>Lower numbers appear first on the public Projects page.</small>
+                </div>
+
+                <div class="form-checkbox">
+                    <input type="checkbox" id="is_active" name="is_active"
+                           {% if project is none or project.is_active %}checked{% endif %}>
+                    <label for="is_active">Active — show this project publicly</label>
+                </div>
+
+                <div class="project-form-actions">
+                    <button type="submit" class="project-primary-button">
+                        {{ "Save Changes" if project else "Create Project" }}
+                    </button>
+                    <a href="{{ url_for('admin.projects') }}"
+                       class="project-secondary-button">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/admin-dashboard.js') }}"></script>
+</body>
+</html>

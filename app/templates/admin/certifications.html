@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certifications Management | GAGAN</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin-dashboard.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin-certifications.css') }}">
+</head>
+
+<body>
+<div class="dashboard-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <span>GS</span>
+            <button id="sidebar-toggle" aria-label="Collapse sidebar">‹</button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('admin.dashboard') }}" class="nav-link">
+                <span>▦</span><span class="nav-label">Overview</span>
+<a href="{{ url_for('admin.profile') }}" class="nav-link">
+    <span>♙</span><span class="nav-label">Profile</span>
+</a>
+<a href="{{ url_for('admin.skills') }}" class="nav-link">
+    <span>◇</span><span class="nav-label">Skills</span>
+</a>
+            <a href="{{ url_for('admin.projects') }}" class="nav-link">
+                <span>▤</span><span class="nav-label">Projects</span>
+            </a>
+            <a href="{{ url_for('admin.certifications') }}" class="nav-link active">
+                <span>✧</span><span class="nav-label">Certifications</span>
+            </a>
+            <a href="{{ url_for('admin.journals') }}" class="nav-link">
+                <span>▧</span><span class="nav-label">Tech Journals</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>●</span><span class="nav-label">Admin Portal</span>
+        </div>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <div class="page-heading">
+                <h2>Certifications Management</h2>
+            </div>
+
+            <div class="topbar-right">
+                <div class="location-time">
+                    <div class="location-display">
+                        <span class="location-icon">◎</span>
+                        <span id="location">Detecting location...</span>
+                    </div>
+                    <div class="date-time">
+                        <span id="clock">--:--</span>
+                        <span id="date">Loading date...</span>
+                    </div>
+                </div>
+
+                <div class="admin-account">
+                    <span class="admin-avatar">G</span>
+                    <span>Admin</span>
+                </div>
+
+                <a href="{{ url_for('auth.logout') }}" class="logout-link">
+                    Logout
+                </a>
+            </div>
+        </header>
+
+        <section class="dashboard-content certifications-content">
+
+            <div class="certifications-heading">
+                <div>
+                    <h1>Manage Certifications</h1>
+                    <p>Add, update and organise the certifications displayed on your portfolio.</p>
+                </div>
+
+                <a href="{{ url_for('admin.new_certification') }}"
+                   class="certification-primary-button">+ Add New Certification</a>
+            </div>
+
+            <div class="certification-stats">
+                <div class="certification-stat-card">
+                    <span>Total Certifications</span>
+                    <strong>{{ total_count }}</strong>
+                </div>
+                <div class="certification-stat-card">
+                    <span>Active</span>
+                    <strong>{{ active_count }}</strong>
+                </div>
+                <div class="certification-stat-card">
+                    <span>Inactive</span>
+                    <strong>{{ inactive_count }}</strong>
+                </div>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="certification-messages">
+                        {% for category, message in messages %}
+                            <div class="certification-message {{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <div class="certifications-table-wrap">
+                <table class="certifications-table">
+                    <thead>
+                        <tr>
+                            <th>Certification</th>
+                            <th>Issuer</th>
+                            <th>Certification Status</th>
+                            <th>Order</th>
+                            <th>Visibility</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    {% for certification in certifications %}
+                        <tr>
+                            <td>
+                                <div class="certification-info">
+                                    {% if certification.certificate_image %}
+                                        <img src="{{ url_for('admin.certification_upload', filename=certification.certificate_image) }}"
+                                             alt="{{ certification.name }}">
+                                    {% else %}
+                                        <div class="certification-placeholder">✧</div>
+                                    {% endif %}
+                                    <strong>{{ certification.name }}</strong>
+                                </div>
+                            </td>
+
+                            <td>{{ certification.issuer }}</td>
+
+                            <td>
+                                <span class="certification-status {{ certification.status|lower|replace(' ', '-') }}">
+                                    {{ certification.status }}
+                                </span>
+                            </td>
+
+                            <td>{{ certification.display_order }}</td>
+
+                            <td>
+                                <span class="certification-visibility {{ 'active' if certification.is_visible else 'inactive' }}">
+                                    {{ "Active" if certification.is_visible else "Inactive" }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="certification-actions">
+                                    <a href="{{ url_for('admin.edit_certification', certification_id=certification.id) }}">Edit</a>
+
+                                    <form method="POST"
+                                          action="{{ url_for('admin.toggle_certification', certification_id=certification.id) }}">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <button type="submit">
+                                            {{ "Deactivate" if certification.is_visible else "Activate" }}
+                                        </button>
+                                    </form>
+
+                                    <form method="POST"
+                                          action="{{ url_for('admin.delete_certification', certification_id=certification.id) }}"
+                                          onsubmit="return confirm('Delete this certification permanently?');">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <button type="submit" class="delete-action">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="empty-certifications">
+                                <span>✧</span>
+                                <h3>No certifications added yet</h3>
+                                <p>Add your first certification to get started.</p>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="certifications-footer-count">
+                Showing {{ certifications|length }} certification(s)
+            </p>
+
+        </section>
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/admin-dashboard.js') }}"></script>
+</body>
+</html>

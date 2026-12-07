@@ -1,0 +1,92 @@
+
+{% extends "base.html" %}
+
+{% block title %}Projects | Gagan's Portfolio{% endblock %}
+{% block body_class %}projects-page{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/public-projects.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="projects-section">
+
+    <div class="projects-heading">
+        <p class="eyebrow">MY WORK</p>
+        <h1>Projects &amp; Implementations</h1>
+        <p class="projects-intro">
+            A collection of practical projects covering cloud infrastructure,
+            DevOps automation, deployment and system administration.
+        </p>
+    </div>
+
+    {% if projects %}
+
+    <div class="projects-grid">
+
+        {% for project in projects %}
+        <article class="project-card">
+
+            <div class="project-image">
+                {% if project.thumbnail %}
+                <img
+                    src="{{ url_for('public.project_image', filename=project.thumbnail) }}"
+                    alt="{{ project.title }}"
+                    loading="lazy"
+                >
+                {% else %}
+                <div class="project-image-placeholder">
+                    <span>Cloud Infrastructure</span>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="project-details">
+
+                <h2>{{ project.title }}</h2>
+
+                <p class="project-description">
+                    {{ project.description }}
+                </p>
+
+                {% if project.tech_stack %}
+                <div class="project-technologies">
+                    {% for technology in project.tech_stack.split(',') %}
+                    {% if technology.strip() %}
+                    <span>{{ technology.strip() }}</span>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                {% if project.url %}
+                <a
+                    href="{{ project.url }}"
+                    class="project-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    View Project <span aria-hidden="true">→</span>
+                </a>
+                {% endif %}
+
+            </div>
+
+        </article>
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="projects-empty">
+        <h2>Projects coming soon</h2>
+        <p>New implementations and technical projects will appear here.</p>
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

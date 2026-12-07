@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Profile | GAGAN</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin-dashboard.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin-projects.css') }}">
+</head>
+
+<body>
+<div class="dashboard-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <span>GS</span>
+            <button id="sidebar-toggle" aria-label="Collapse sidebar">‹</button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('admin.dashboard') }}" class="nav-link">
+                <span>▦</span><span class="nav-label">Overview</span>
+            </a>
+
+<a href="{{ url_for('admin.profile') }}"
+   class="nav-link {% if request.endpoint == 'admin.profile' %}active{% endif %}">
+    <span>♙</span><span class="nav-label">Profile</span>
+</a>
+
+<a href="{{ url_for('admin.skills') }}" class="nav-link">
+    <span>◇</span><span class="nav-label">Skills</span>
+</a>
+
+            <a href="{{ url_for('admin.projects') }}" class="nav-link">
+                <span>▤</span><span class="nav-label">Projects</span>
+            </a>
+
+            <a href="{{ url_for('admin.certifications') }}" class="nav-link">
+                <span>✧</span><span class="nav-label">Certifications</span>
+            </a>
+            <a href="{{ url_for('admin.journals') }}" class="nav-link">
+                <span>▧</span><span class="nav-label">Tech Journals</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>●</span><span class="nav-label">Admin Portal</span>
+        </div>
+    </aside>
+
+    <main class="main-area">
+
+        <header class="topbar">
+            <div class="page-heading">
+                <h2>Manage Profile</h2>
+            </div>
+
+            <div class="topbar-right">
+                <div class="location-time">
+                    <div class="location-display">
+                        <span class="location-icon">◎</span>
+                        <span id="location">Detecting location...</span>
+                    </div>
+
+                    <div class="date-time">
+                        <span id="clock">--:--</span>
+                        <span id="date">Loading date...</span>
+                    </div>
+                </div>
+
+                <div class="admin-account">
+                    <span class="admin-avatar">G</span>
+                    <span>Admin</span>
+                </div>
+
+                <a href="{{ url_for('auth.logout') }}" class="logout-link">
+                    Logout
+                </a>
+            </div>
+        </header>
+
+        <section class="dashboard-content projects-content">
+
+            <div class="projects-heading">
+                <div>
+                    <h1>Professional Profile</h1>
+                    <p>Manage the personal and professional information displayed on your portfolio.</p>
+                </div>
+
+                <a href="{{ url_for('admin.dashboard') }}"
+                   class="project-secondary-button">
+                    ← Back to Dashboard
+                </a>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="project-messages">
+                        {% for category, message in messages %}
+                            <div class="project-message {{ category }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <form class="project-form"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <input type="hidden" name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <div class="form-field">
+                    <label for="full_name">Full Name *</label>
+                    <input type="text"
+                           id="full_name"
+                           name="full_name"
+                           maxlength="120"
+                           required
+                           value="{{ profile.full_name if profile else '' }}"
+                           placeholder="Your full name">
+                </div>
+
+                <div class="form-field">
+                    <label for="professional_title">Professional Title *</label>
+                    <input type="text"
+                           id="professional_title"
+                           name="professional_title"
+                           maxlength="150"
+                           required
+                           value="{{ profile.professional_title if profile else '' }}"
+                           placeholder="e.g. Cloud / DevOps Infrastructure Engineer">
+                </div>
+
+                <div class="form-field">
+                    <label for="headline">Professional Headline</label>
+                    <input type="text"
+                           id="headline"
+                           name="headline"
+                           maxlength="300"
+                           value="{{ profile.headline or '' if profile else '' }}"
+                           placeholder="A short introduction or professional headline">
+                </div>
+
+                <div class="form-field">
+                    <label for="about">About</label>
+                    <textarea id="about"
+                              name="about"
+                              rows="6"
+                              placeholder="Write a short professional introduction...">{{ profile.about or '' if profile else '' }}</textarea>
+                </div>
+
+                <div class="form-field">
+                    <label for="linkedin_url">LinkedIn URL</label>
+                    <input type="url"
+                           id="linkedin_url"
+                           name="linkedin_url"
+                           maxlength="255"
+                           value="{{ profile.linkedin_url or '' if profile else '' }}"
+                           placeholder="https://www.linkedin.com/in/your-profile">
+                </div>
+
+                <div class="form-field">
+                    <label for="github_url">GitHub URL</label>
+                    <input type="url"
+                           id="github_url"
+                           name="github_url"
+                           maxlength="255"
+                           value="{{ profile.github_url or '' if profile else '' }}"
+                           placeholder="https://github.com/your-username">
+                </div>
+
+                <div class="form-field">
+                    <label for="profile_image">Profile Image</label>
+
+                    {% if profile and profile.profile_image %}
+                        <p>Current profile image:</p>
+                        <img
+                            src="{{ url_for('admin.profile_upload', filename=profile.profile_image) }}"
+                            alt="Current profile image"
+                            style="width:110px;height:110px;object-fit:cover;border-radius:50%;margin-bottom:12px;">
+                    {% endif %}
+
+                    <input type="file"
+                           id="profile_image"
+                           name="profile_image"
+                           accept=".png,.jpg,.jpeg,.webp,.gif">
+
+                    <small>PNG, JPG, JPEG, WEBP or GIF.</small>
+                </div>
+
+                <div class="form-field">
+                    <label for="cv_file">CV / Resume (PDF)</label>
+
+                    {% if profile and profile.cv_file %}
+                        <p>
+                            <a href="{{ url_for('admin.profile_upload', filename=profile.cv_file) }}"
+                               target="_blank"
+                               rel="noopener">
+                                View current CV
+                            </a>
+                        </p>
+                    {% endif %}
+
+                    <input type="file"
+                           id="cv_file"
+                           name="cv_file"
+                           accept=".pdf">
+
+                    <small>PDF only. Upload a new file to replace the existing CV.</small>
+                </div>
+
+                <div class="project-form-actions">
+                    <button type="submit" class="project-primary-button">
+                        Save Profile
+                    </button>
+
+                    <a href="{{ url_for('admin.dashboard') }}"
+                       class="project-secondary-button">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+        </section>
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/admin-dashboard.js') }}"></script>
+
+</body>
+</html>

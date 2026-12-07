@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills Management | GAGAN</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin-dashboard.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin-projects.css') }}">
+</head>
+
+<body>
+<div class="dashboard-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <span>GS</span>
+            <button id="sidebar-toggle" aria-label="Collapse sidebar">‹</button>
+        </div>
+
+
+<nav class="sidebar-nav">
+    <a href="{{ url_for('admin.dashboard') }}" class="nav-link">
+        <span>▦</span><span class="nav-label">Overview</span>
+    </a>
+
+    <a href="{{ url_for('admin.profile') }}" class="nav-link">
+        <span>♙</span><span class="nav-label">Profile</span>
+    </a>
+
+    <a href="{{ url_for('admin.skills') }}" class="nav-link active">
+        <span>◇</span><span class="nav-label">Skills</span>
+    </a>
+
+    <a href="{{ url_for('admin.projects') }}" class="nav-link">
+        <span>▤</span><span class="nav-label">Projects</span>
+    </a>
+
+    <a href="{{ url_for('admin.certifications') }}" class="nav-link">
+        <span>✧</span><span class="nav-label">Certifications</span>
+    </a>
+
+    <a href="{{ url_for('admin.journals') }}" class="nav-link">
+        <span>▧</span><span class="nav-label">Tech Journals</span>
+    </a>
+</nav>
+
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>●</span><span class="nav-label">Admin Portal</span>
+        </div>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <div class="page-heading">
+                <h2>Skills Management</h2>
+            </div>
+
+            <div class="topbar-right">
+                <div class="location-time">
+                    <div class="location-display">
+                        <span class="location-icon">◎</span>
+                        <span id="location">Detecting location...</span>
+                    </div>
+                    <div class="date-time">
+                        <span id="clock">--:--</span>
+                        <span id="date">Loading date...</span>
+                    </div>
+                </div>
+
+                <div class="admin-account">
+                    <span class="admin-avatar">G</span>
+                    <span>Admin</span>
+                </div>
+
+                <a href="{{ url_for('auth.logout') }}" class="logout-link">
+                    Logout
+                </a>
+            </div>
+        </header>
+
+        <section class="dashboard-content projects-content">
+
+            <div class="projects-heading">
+                <div>
+                    <h1>Manage Skills</h1>
+                    <p>Add, update and organise the technical skills displayed on your portfolio.</p>
+                </div>
+
+                <a href="{{ url_for('admin.new_skill') }}"
+                   class="project-primary-button">+ Add New Skill</a>
+            </div>
+
+            <div class="project-stats">
+                <div class="project-stat-card">
+                    <span>Total Skills</span>
+                    <strong>{{ total_count }}</strong>
+                </div>
+                <div class="project-stat-card">
+                    <span>Visible</span>
+                    <strong>{{ active_count }}</strong>
+                </div>
+                <div class="project-stat-card">
+                    <span>Hidden</span>
+                    <strong>{{ inactive_count }}</strong>
+                </div>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="project-messages">
+                        {% for category, message in messages %}
+                            <div class="project-message {{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <div class="projects-table-wrap">
+                <table class="projects-table">
+                    <thead>
+                        <tr>
+                            <th>Skill</th>
+                            <th>Category</th>
+                            <th>Order</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    {% for skill in skills %}
+                        <tr>
+                            <td><strong>{{ skill.name }}</strong></td>
+                            <td>{{ skill.category }}</td>
+                            <td>{{ skill.display_order }}</td>
+
+                            <td>
+                                <span class="project-status {{ 'active' if skill.is_visible else 'inactive' }}">
+                                    {{ "Visible" if skill.is_visible else "Hidden" }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="project-actions">
+                                    <a href="{{ url_for('admin.edit_skill', skill_id=skill.id) }}">Edit</a>
+
+                                    <form method="POST"
+                                          action="{{ url_for('admin.toggle_skill', skill_id=skill.id) }}">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <button type="submit">
+                                            {{ "Hide" if skill.is_visible else "Show" }}
+                                        </button>
+                                    </form>
+
+                                    <form method="POST"
+                                          action="{{ url_for('admin.delete_skill', skill_id=skill.id) }}"
+                                          onsubmit="return confirm('Delete this skill permanently?');">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <button type="submit" class="delete-action">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="5" class="empty-projects">
+                                <span>◇</span>
+                                <h3>No skills added yet</h3>
+                                <p>Add your first technical skill to get started.</p>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="projects-footer-count">
+                Showing {{ skills|length }} skill(s)
+            </p>
+
+        </section>
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/admin-dashboard.js') }}"></script>
+</body>
+</html>

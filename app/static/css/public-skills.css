@@ -1,0 +1,237 @@
+/* =========================================
+   PUBLIC SKILLS PAGE
+   ========================================= */
+
+.skills-page .main-content {
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+}
+
+.skills-section {
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    flex: 1;
+    box-sizing: border-box;
+}
+
+/* PAGE HEADING — PRESERVED */
+
+.skills-heading {
+    margin-bottom: 30px;
+}
+
+.skills-heading .eyebrow {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.skills-heading h1 {
+    color: var(--text);
+    font-size: clamp(26px, 3vw, 36px);
+    margin: 0 0 12px;
+}
+
+.skills-intro {
+    max-width: 750px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* CATEGORY GRID — MATCHES PROJECTS PAGE */
+
+.skills-categories {
+    width: 90%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+}
+
+/* CATEGORY CARDS */
+
+.skill-category {
+    min-width: 0;
+    min-height: 190px;
+    padding: 18px;
+    border: 1px solid var(--content-card-border);
+    border-radius: 4px;
+    background: var(--content-card-bg);
+    box-sizing: border-box;
+    transition: transform .2s ease, border-color .2s ease;
+}
+
+.skill-category:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+}
+
+/* CATEGORY TITLE AND LOGO TILE */
+
+.skill-category-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    margin-bottom: 16px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--border);
+}
+
+.skill-category-icon {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--content-bg);
+    color: var(--accent);
+}
+
+.skill-category-icon svg {
+    display: block;
+    width: 27px;
+    height: 27px;
+    overflow: visible;
+}
+
+.skill-category-icon .logo-docker { color: #159bd7; }
+.skill-category-icon .logo-cloud { color: #159bd7; }
+.skill-category-icon .logo-terraform { color: #7654d6; }
+.skill-category-icon .logo-monitoring { color: #f28a32; }
+.skill-category-icon .logo-cicd { color: #e87924; }
+.skill-category-icon .logo-scripting { color: #2878b8; }
+.skill-category-icon .logo-linux { color: #242a31; }
+.skill-category-icon .logo-default { color: var(--accent); }
+
+.skill-category-heading h2 {
+    min-width: 0;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* SKILL CAPSULES */
+
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.skill-card {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    max-width: 100%;
+    min-width: 0;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--content-bg);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    transition: border-color .2s ease, background .2s ease;
+}
+
+.skill-card:hover {
+    border-color: var(--accent);
+    background: var(--content-card-bg);
+}
+
+.skill-name {
+    min-width: 0;
+}
+
+.skill-proficiency {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 500;
+}
+
+/* EMPTY STATE — PRESERVED */
+
+.skills-empty {
+    width: 90%;
+    margin: 0 auto;
+    padding: 40px 20px;
+    text-align: center;
+    border: 1px solid var(--content-card-border);
+    background: var(--content-card-bg);
+    box-sizing: border-box;
+}
+
+.skills-empty h2 {
+    color: var(--text);
+}
+
+.skills-empty p {
+    color: var(--muted);
+}
+
+/* FOOTER — PRESERVED */
+
+.skills-page .site-footer {
+    color: var(--muted);
+}
+
+/* RESPONSIVE GRID — MATCHES PROJECTS PAGE */
+
+@media (max-width: 1050px) {
+    .skills-categories {
+        width: 95%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+}
+
+@media (max-width: 800px) {
+    .skills-categories {
+        width: 100%;
+        grid-template-columns: 1fr;
+    }
+
+    .skills-heading h1 {
+        font-size: 28px;
+    }
+
+    .skill-category {
+        min-height: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .skill-category {
+        padding: 15px;
+    }
+
+    .skill-category-heading {
+        gap: 9px;
+    }
+
+    .skill-category-heading h2 {
+        font-size: 15px;
+    }
+
+    .skill-card {
+        padding: 7px 9px;
+    }
+}

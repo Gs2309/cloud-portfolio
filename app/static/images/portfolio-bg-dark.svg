@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#071724"/>
+    <stop offset=".52" stop-color="#06232d"/>
+    <stop offset="1" stop-color="#101d2b"/>
+  </linearGradient>
+  <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#00d9e8" stop-opacity="0"/>
+    <stop offset=".45" stop-color="#00d9e8" stop-opacity=".52"/>
+    <stop offset=".78" stop-color="#00a9c7" stop-opacity=".75"/>
+    <stop offset="1" stop-color="#00d9e8" stop-opacity=".18"/>
+  </linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#ffb13b" stop-opacity="0"/>
+    <stop offset=".5" stop-color="#ffb13b" stop-opacity=".85"/>
+    <stop offset="1" stop-color="#ff8a22" stop-opacity=".12"/>
+  </linearGradient>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+    <circle cx="3" cy="3" r="1.5" fill="#16d8e7" opacity=".42"/>
+  </pattern>
+  <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse">
+    <path d="M100 0H0V100" fill="none" stroke="#67dbe2" stroke-opacity=".055" stroke-width="1"/>
+  </pattern>
+  <filter id="glow"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<rect width="1920" height="1080" fill="url(#bg)"/>
+<rect width="1920" height="1080" fill="url(#grid)"/>
+<path d="M520 760 C820 520 1050 960 1320 720 S1660 420 1980 570 L1980 1080H520Z" fill="url(#cyan)" opacity=".34"/>
+<path d="M500 830 C820 560 1040 1000 1330 760 S1660 490 1980 620" fill="none" stroke="#00e5f2" stroke-opacity=".65" stroke-width="10" filter="url(#glow)"/>
+<path d="M500 830 C820 560 1040 1000 1330 760 S1660 490 1980 620" fill="none" stroke="#00e5f2" stroke-width="3"/>
+<path d="M700 930 C980 700 1160 1040 1450 850 S1760 640 1980 740" fill="none" stroke="#00bcd4" stroke-opacity=".72" stroke-width="3"/>
+<path d="M900 640 C1130 420 1290 790 1530 610 S1780 350 1980 470" fill="none" stroke="#12cfe0" stroke-opacity=".42" stroke-width="2"/>
+<path d="M800 1010 C1080 790 1240 1070 1510 900 S1780 760 1980 820" fill="none" stroke="#ffb13b" stroke-opacity=".8" stroke-width="5" filter="url(#glow)"/>
+<path d="M800 1010 C1080 790 1240 1070 1510 900 S1780 760 1980 820" fill="none" stroke="#ffbd55" stroke-width="2.5"/>
+<path d="M1080 0 C1280 160 1330 340 1550 310 S1780 170 1980 230 L1980 570 C1740 480 1560 650 1360 560 S1160 410 1080 500Z" fill="url(#cyan)" opacity=".22"/>
+<path d="M1240 160 C1470 20 1650 100 1920 0V590 C1680 500 1520 610 1340 480Z" fill="url(#dots)" opacity=".8"/>
+<path d="M930 0 C1180 170 1300 360 1510 340 S1760 240 1940 300" fill="none" stroke="#00d9e8" stroke-opacity=".5" stroke-width="2"/>
+<path d="M620 720 C900 500 1120 880 1400 660 S1740 420 1950 530" fill="none" stroke="#ffb13b" stroke-opacity=".52" stroke-width="2"/>
+</svg>

@@ -1,0 +1,236 @@
+
+/* PUBLIC TECH JOURNALS PAGE */
+
+.journals-page .main-content {
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+}
+
+.journals-section {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    flex: 1;
+}
+
+/* PAGE HEADING */
+
+.journals-heading {
+    margin-bottom: 30px;
+}
+
+.journals-heading .eyebrow,
+.journal-article .eyebrow {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.journals-heading h1,
+.journal-article h1 {
+    color: var(--text);
+    font-size: clamp(26px, 3vw, 36px);
+    margin: 0 0 12px;
+}
+
+.journals-intro {
+    max-width: 750px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* JOURNAL GRID */
+
+.journals-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* JOURNAL CARD */
+
+.journal-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--content-card-border);
+    background: var(--content-card-bg);
+    transition: transform .2s ease, border-color .2s ease;
+}
+
+.journal-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+.journal-details {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.journal-date,
+.journal-article-date {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.journal-details h2 {
+    color: var(--text);
+    font-size: 18px;
+    line-height: 1.4;
+    margin: 0 0 12px;
+}
+
+.journal-description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0 0 22px;
+    flex: 1;
+}
+
+/* JOURNAL LINKS */
+
+.journal-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.journal-link:hover {
+    color: var(--text);
+}
+
+.journal-link span {
+    font-size: 17px;
+}
+
+/* EMPTY STATE */
+
+.journals-empty {
+    padding: 60px 20px;
+    text-align: center;
+    border: 1px solid var(--content-card-border);
+    background: var(--content-card-bg);
+}
+
+.journals-empty h2 {
+    color: var(--text);
+    font-size: 20px;
+}
+
+.journals-empty p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* JOURNAL DETAIL */
+
+.journal-back-link {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-bottom: 28px;
+}
+
+.journal-back-link:hover {
+    color: var(--text);
+}
+
+.journal-article {
+    max-width: 950px;
+    padding: 30px;
+    border: 1px solid var(--content-card-border);
+    background: var(--content-card-bg);
+}
+
+.journal-article h1 {
+    line-height: 1.3;
+}
+
+.journal-article-date {
+    margin: 18px 0;
+}
+
+.journal-article-intro {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.journal-content {
+    color: var(--text);
+    font-size: 13px;
+    line-height: 2;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-top: 24px;
+}
+
+.journal-external-link {
+    margin-top: 28px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+    .journals-page .main-content {
+        padding: 28px 22px;
+    }
+
+    .journals-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .journal-article {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .journals-page .main-content {
+        padding: 24px 16px;
+    }
+
+    .journal-details {
+        padding: 17px;
+    }
+
+    .journal-article {
+        padding: 18px;
+    }
+}
+
+/* JOURNAL CONTENT MEDIA */
+
+.journal-content img {
+    display: block;
+    width: auto !important;
+    max-width: 200px !important;
+    height: auto !important;
+    object-fit: contain;
+    margin: 18px 0;
+}
+
+.journal-content iframe,
+.journal-content video {
+    max-width: 100%;
+}

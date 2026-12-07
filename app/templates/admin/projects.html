@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects Management | GAGAN</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin-dashboard.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin-projects.css') }}">
+</head>
+
+<body>
+<div class="dashboard-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <span>GS</span>
+            <button id="sidebar-toggle" aria-label="Collapse sidebar">‹</button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('admin.dashboard') }}" class="nav-link">
+                <span>▦</span><span class="nav-label">Overview</span>
+            </a>
+<a href="{{ url_for('admin.profile') }}" class="nav-link">
+    <span>♙</span><span class="nav-label">Profile</span>
+</a>
+<a href="{{ url_for('admin.skills') }}" class="nav-link">
+    <span>◇</span><span class="nav-label">Skills</span>
+</a>
+            <a href="{{ url_for('admin.projects') }}" class="nav-link active">
+                <span>▤</span><span class="nav-label">Projects</span>
+            </a>
+<a href="{{ url_for('admin.certifications') }}" class="nav-link">
+    <span>✧</span>
+    <span class="nav-label">Certifications</span>
+</a>
+
+<a href="{{ url_for('admin.journals') }}" class="nav-link">
+    <span>▧</span>
+    <span class="nav-label">Tech Journals</span>
+</a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>●</span><span class="nav-label">Admin Portal</span>
+        </div>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <div class="page-heading">
+                <h2>Projects Management</h2>
+            </div>
+
+            <div class="topbar-right">
+                <div class="location-time">
+                    <div class="location-display">
+                        <span class="location-icon">◎</span>
+                        <span id="location">Detecting location...</span>
+                    </div>
+                    <div class="date-time">
+                        <span id="clock">--:--</span>
+                        <span id="date">Loading date...</span>
+                    </div>
+                </div>
+
+                <div class="admin-account">
+                    <span class="admin-avatar">G</span>
+                    <span>Admin</span>
+                </div>
+
+                <a href="{{ url_for('auth.logout') }}" class="logout-link">
+                    Logout
+                </a>
+            </div>
+        </header>
+
+        <section class="dashboard-content projects-content">
+
+            <div class="projects-heading">
+                <div>
+                    <h1>Manage Projects</h1>
+                    <p>Add, update and organise the projects displayed on your portfolio.</p>
+                </div>
+
+                <a href="{{ url_for('admin.new_project') }}"
+                   class="project-primary-button">+ Add New Project</a>
+            </div>
+
+            <div class="project-stats">
+                <div class="project-stat-card">
+                    <span>Total Projects</span>
+                    <strong>{{ total_count }}</strong>
+                </div>
+                <div class="project-stat-card">
+                    <span>Active</span>
+                    <strong>{{ active_count }}</strong>
+                </div>
+                <div class="project-stat-card">
+                    <span>Inactive</span>
+                    <strong>{{ inactive_count }}</strong>
+                </div>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="project-messages">
+                        {% for category, message in messages %}
+                            <div class="project-message {{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <div class="projects-toolbar">
+                <form method="GET" action="{{ url_for('admin.projects') }}">
+                    <input type="search"
+                           name="search"
+                           value="{{ search }}"
+                           placeholder="Search projects by title...">
+                    <button type="submit">Search</button>
+                    {% if search %}
+                        <a href="{{ url_for('admin.projects') }}">Clear</a>
+                    {% endif %}
+                </form>
+            </div>
+
+            <div class="projects-table-wrap">
+                <table class="projects-table">
+                    <thead>
+                        <tr>
+                            <th>Project</th>
+                            <th>Technologies</th>
+                            <th>Order</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    {% for project in projects %}
+                        <tr>
+                            <td>
+                                <div class="project-info">
+                                    {% if project.thumbnail %}
+                                        <img src="{{ url_for('admin.project_upload', filename=project.thumbnail) }}"
+                                             alt="{{ project.title }}">
+                                    {% else %}
+                                        <div class="project-placeholder">▤</div>
+                                    {% endif %}
+                                    <div>
+                                        <strong>{{ project.title }}</strong>
+                                        <p>{{ project.description|truncate(85) }}</p>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td>
+                                <span class="tech-stack-preview">
+                                    {{ project.tech_stack or "Not specified" }}
+                                </span>
+                            </td>
+
+                            <td>{{ project.display_order }}</td>
+
+                            <td>
+                                <span class="project-status {{ 'active' if project.is_active else 'inactive' }}">
+                                    {{ "Active" if project.is_active else "Inactive" }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="project-actions">
+                                    <a href="{{ url_for('admin.edit_project', project_id=project.id) }}">Edit</a>
+
+                                    <form method="POST"
+                                          action="{{ url_for('admin.toggle_project', project_id=project.id) }}">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <button type="submit">
+                                            {{ "Deactivate" if project.is_active else "Activate" }}
+                                        </button>
+                                    </form>
+
+                                    <form method="POST"
+                                          action="{{ url_for('admin.delete_project', project_id=project.id) }}"
+                                          onsubmit="return confirm('Delete this project permanently?');">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <button type="submit" class="delete-action">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="5" class="empty-projects">
+                                <span>▤</span>
+                                <h3>No projects found</h3>
+                                <p>Add your first project to get started.</p>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="projects-footer-count">
+                Showing {{ projects|length }} project(s)
+            </p>
+
+        </section>
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/admin-dashboard.js') }}"></script>
+</body>
+</html>

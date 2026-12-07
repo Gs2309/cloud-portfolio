@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Journals Management | GAGAN</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin-dashboard.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin-journals.css') }}">
+</head>
+
+<body>
+<div class="dashboard-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <span>GS</span>
+            <button id="sidebar-toggle" aria-label="Collapse sidebar">‹</button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('admin.dashboard') }}" class="nav-link">
+                <span>▦</span><span class="nav-label">Overview</span>
+<a href="{{ url_for('admin.profile') }}" class="nav-link">
+    <span>♙</span><span class="nav-label">Profile</span>
+</a>
+<a href="{{ url_for('admin.skills') }}" class="nav-link">
+    <span>◇</span><span class="nav-label">Skills</span>
+</a>
+            <a href="{{ url_for('admin.projects') }}" class="nav-link">
+                <span>▤</span><span class="nav-label">Projects</span>
+            </a>
+            <a href="{{ url_for('admin.certifications') }}" class="nav-link">
+                <span>✧</span><span class="nav-label">Certifications</span>
+            </a>
+            <a href="{{ url_for('admin.journals') }}" class="nav-link active">
+                <span>▧</span><span class="nav-label">Tech Journals</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="/"
+               class="public-site-button"
+               target="_blank"
+               rel="noopener noreferrer"
+               title="Visit Public Website"
+               aria-label="Visit Public Website">🌐</a>
+        </div>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <div class="page-heading">
+                <h2>Tech Journals Management</h2>
+            </div>
+
+            <div class="topbar-right">
+                <div class="location-time">
+                    <div class="location-display">
+                        <span class="location-icon">◎</span>
+                        <span id="location">Detecting location...</span>
+                    </div>
+                    <div class="date-time">
+                        <span id="clock">--:--</span>
+                        <span id="date">Loading date...</span>
+                    </div>
+                </div>
+
+                <div class="admin-account">
+                    <span class="admin-avatar">G</span>
+                    <span>Admin</span>
+                </div>
+
+                <a href="{{ url_for('auth.logout') }}" class="logout-link">
+                    Logout
+                </a>
+            </div>
+        </header>
+
+        <section class="dashboard-content journals-content">
+
+            <div class="journals-heading">
+                <div>
+                    <h1>Manage Tech Journals</h1>
+                    <p>Create and manage the technical articles displayed on your portfolio.</p>
+                </div>
+
+                <a href="{{ url_for('admin.new_journal') }}"
+                   class="journal-primary-button">+ Add New Journal</a>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="journal-messages">
+                        {% for category, message in messages %}
+                            <div class="journal-message {{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <div class="journals-table-wrap">
+                <table class="journals-table">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Created Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    {% for journal in journals %}
+                        <tr>
+                            <td>
+                                <div class="journal-title-cell">
+                                    <strong>{{ journal.title }}</strong>
+                                    <p>{{ journal.short_description|truncate(110) }}</p>
+                                </div>
+                            </td>
+
+                            <td class="journal-date">
+                                {{ journal.created_at.strftime('%d %b %Y') if journal.created_at else '—' }}
+                            </td>
+
+                            <td>
+                                <div class="journal-actions">
+                                    <a href="{{ url_for('admin.edit_journal', journal_id=journal.id) }}"
+                                       class="journal-edit-action">Edit</a>
+
+                                    <form method="POST"
+                                          action="{{ url_for('admin.delete_journal', journal_id=journal.id) }}"
+                                          onsubmit="return confirm('Delete this journal permanently?');">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <button type="submit" class="journal-delete-action">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="3" class="empty-journals">
+                                <span>▧</span>
+                                <h3>No journals yet</h3>
+                                <p>Add your first technical journal to get started.</p>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="journals-footer-count">
+                Showing {{ journals|length }} journal(s)
+            </p>
+
+        </section>
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/admin-dashboard.js') }}"></script>
+</body>
+</html>

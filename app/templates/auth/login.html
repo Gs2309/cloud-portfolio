@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | GAGAN SINGH</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin-auth.css') }}">
+</head>
+
+<body>
+    <main class="login-page">
+
+        <section class="login-wrapper">
+
+            <!-- Metallic lock shackle -->
+            <div class="lock-shackle"></div>
+
+            <!-- Login card -->
+            <div class="login-panel">
+
+                <header class="login-header">
+
+                    <div class="lock-icon">
+                        <span>●</span>
+                    </div>
+
+                    <h1>GAGAN SINGH</h1>
+
+                    <p class="professional-title">
+                        Cloud / DevOps (Infra) Engineer
+                    </p>
+
+                    <div class="portal-label">
+                        <span></span>
+                        <strong>Portfolio</strong>
+                        <span class="admin-label">Admin</span>
+                        <span></span>
+                    </div>
+
+                </header>
+
+                <div class="login-content">
+
+                    <h2>Admin Login</h2>
+
+                    <p class="login-description">
+                        Access the portfolio content management
+                    </p>
+
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% for category, message in messages %}
+                            <div class="message {{ category }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endwith %}
+
+                    <form method="POST"
+                          action="{{ url_for('auth.login') }}">
+
+                        <input type="hidden"
+                               name="csrf_token"
+                               value="{{ csrf_token() }}">
+
+                        <div class="form-group">
+                            <label for="username">Username</label>
+                            <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                placeholder="Enter username"
+                                autocomplete="username"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter password"
+                                autocomplete="current-password"
+                                required>
+                        </div>
+
+                        <button type="submit" class="login-button">
+                            Login
+                        </button>
+
+                    </form>
+                </div>
+
+                <footer class="security-notice">
+                    <span class="security-icon">◆</span>
+                    <p>
+                        Restricted access. Authorized administrator only.
+                    </p>
+                </footer>
+
+            </div>
+        </section>
+    </main>
+</body>
+</html>

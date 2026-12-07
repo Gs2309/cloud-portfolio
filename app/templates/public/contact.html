@@ -1,0 +1,75 @@
+
+{% extends "base.html" %}
+
+{% block title %}Contact Me | Portfolio{% endblock %}
+
+{% block body_class %}contact-page{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/public-contact.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="contact-section">
+
+    <div class="contact-heading">
+        <div class="eyebrow">GET IN TOUCH</div>
+
+        <h1>Let's Connect</h1>
+
+        <p class="contact-intro">
+            Have an opportunity, collaboration idea, or technical
+            discussion in mind? I'd be happy to hear from you.
+        </p>
+    </div>
+
+    <div class="contact-options">
+
+        <article class="contact-option-card">
+            <div class="contact-option-icon">in</div>
+
+            <div class="contact-option-content">
+                <h2>LinkedIn</h2>
+
+                <p>
+                    Connect with me professionally, discuss
+                    opportunities or send me a message.
+                </p>
+
+                {% if site_profile and site_profile.linkedin_url %}
+                <a href="{{ site_profile.linkedin_url }}"
+                   class="contact-option-link"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Message on LinkedIn <span>→</span>
+                </a>
+                {% else %}
+                <span class="contact-unavailable">
+                    LinkedIn profile not configured
+                </span>
+                {% endif %}
+            </div>
+        </article>
+
+        <article class="contact-option-card">
+            <div class="contact-option-icon">✉</div>
+
+            <div class="contact-option-content">
+                <h2>Email</h2>
+
+                <p>
+                    Prefer email? Send me a message and
+                    I'll get back to you.
+                </p>
+
+<p class="contact-email">
+    sherrym2309@gmail.com
+</p>
+            </div>
+        </article>
+
+    </div>
+
+</section>
+{% endblock %}

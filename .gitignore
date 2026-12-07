@@ -218,3 +218,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# New Additions before First Git commit
+
+# Local application data
+uploads/
+
+# Local database files
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Environment-specific configuration
+.env.*
+!.env.example

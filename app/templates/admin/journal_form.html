@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ 'Edit Journal' if journal else 'Add Journal' }} | GAGAN</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin-dashboard.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin-journals.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.css"
+          rel="stylesheet">
+</head>
+
+<body>
+<div class="dashboard-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <span>GS</span>
+            <button id="sidebar-toggle" aria-label="Collapse sidebar">‹</button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('admin.dashboard') }}" class="nav-link">
+                <span>▦</span><span class="nav-label">Overview</span>
+            </a>
+
+<a href="{{ url_for('admin.profile') }}" class="nav-link">
+    <span>♙</span><span class="nav-label">Profile</span>
+</a>
+
+<a href="{{ url_for('admin.skills') }}" class="nav-link">
+    <span>◇</span><span class="nav-label">Skills</span>
+</a>
+
+            <a href="{{ url_for('admin.projects') }}" class="nav-link">
+                <span>▤</span><span class="nav-label">Projects</span>
+            </a>
+
+            <a href="{{ url_for('admin.certifications') }}" class="nav-link">
+                <span>✧</span><span class="nav-label">Certifications</span>
+            </a>
+
+            <a href="{{ url_for('admin.journals') }}" class="nav-link active">
+                <span>▧</span><span class="nav-label">Tech Journals</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="/"
+               class="public-site-button"
+               target="_blank"
+               rel="noopener noreferrer"
+               title="Visit Public Website"
+               aria-label="Visit Public Website">🌐</a>
+        </div>
+    </aside>
+
+    <main class="main-area">
+
+        <header class="topbar">
+            <div class="page-heading">
+                <h2>{{ 'Edit Journal' if journal else 'Add New Journal' }}</h2>
+            </div>
+
+            <div class="topbar-right">
+                <div class="location-time">
+                    <div class="location-display">
+                        <span class="location-icon">◎</span>
+                        <span id="location">Detecting location...</span>
+                    </div>
+
+                    <div class="date-time">
+                        <span id="clock">--:--</span>
+                        <span id="date">Loading date...</span>
+                    </div>
+                </div>
+
+                <div class="admin-account">
+                    <span class="admin-avatar">G</span>
+                    <span>Admin</span>
+                </div>
+
+                <a href="{{ url_for('auth.logout') }}" class="logout-link">
+                    Logout
+                </a>
+            </div>
+        </header>
+
+        <section class="dashboard-content journals-content">
+
+            <div class="journals-heading">
+                <div>
+                    <h1>{{ 'Edit Journal' if journal else 'Create a Tech Journal' }}</h1>
+                    <p>Add the journal details and write your article using the editor below.</p>
+                </div>
+
+                <a href="{{ url_for('admin.journals') }}"
+                   class="journal-secondary-button">
+                    Back to Journals
+                </a>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="journal-messages">
+                        {% for category, message in messages %}
+                            <div class="journal-message {{ category }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST"
+                  action="{{ url_for('admin.edit_journal', journal_id=journal.id) if journal else url_for('admin.new_journal') }}"
+                  class="journal-form"
+                  id="journal-form">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="journal-form-field">
+                    <label for="title">Journal Title <span>*</span></label>
+                    <input type="text"
+                           id="title"
+                           name="title"
+                           maxlength="200"
+                           value="{{ journal.title if journal else '' }}"
+                           placeholder="e.g. Building a CI/CD Pipeline with GitHub Actions"
+                           required>
+                </div>
+
+                <div class="journal-form-field">
+                    <label for="short_description">Short Description <span>*</span></label>
+                    <textarea id="short_description"
+                              name="short_description"
+                              rows="3"
+                              maxlength="500"
+                              placeholder="Write a brief 2–3 line summary for the public journals listing..."
+                              required>{{ journal.short_description if journal else '' }}</textarea>
+                    <small>Maximum 500 characters. This appears on the public Journals listing.</small>
+                </div>
+
+                <div class="journal-form-field">
+                    <label for="external_url">
+                        External Article URL
+                        <span class="optional-label">(Optional)</span>
+                    </label>
+
+                    <input type="url"
+                           id="external_url"
+                           name="external_url"
+                           maxlength="1000"
+                           value="{{ journal.external_url if journal and journal.external_url else '' }}"
+                           placeholder="https://example.com/my-article">
+
+                    <small>
+                        If provided, the public Read More link will open this external article.
+                        Otherwise, it will open the article on your portfolio.
+                    </small>
+                </div>
+
+                <div class="journal-form-field">
+                    <label>
+                        Full Article Content
+                        <span class="optional-label">(Optional for external articles)</span>
+                    </label>
+
+                    <div class="journal-editor-note">
+                        Use the editor to format text, add links, insert images and code blocks.
+                        For an internal article, add the full content here.
+                    </div>
+
+                    <div id="journal-editor"
+                         data-initial-content="{{ (journal.content if journal and journal.content else '')|tojson|forceescape }}">
+                    </div>
+
+                    <input type="hidden"
+                           name="content"
+                           id="journal-content">
+                </div>
+
+                <div class="journal-form-actions">
+                    <a href="{{ url_for('admin.journals') }}"
+                       class="journal-cancel-button">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="journal-primary-button">
+                        {{ 'Save Changes' if journal else 'Create Journal' }}
+                    </button>
+                </div>
+
+            </form>
+        </section>
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.min.js"></script>
+<script src="{{ url_for('static', filename='js/admin-dashboard.js') }}"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const editorElement = document.getElementById("journal-editor");
+    const form = document.getElementById("journal-form");
+    const contentInput = document.getElementById("journal-content");
+
+    if (!editorElement || !form || !contentInput || typeof Quill === "undefined") {
+        console.error("Journal editor could not be initialized.");
+        return;
+    }
+
+    // Read the initial content safely from the HTML data attribute.
+    const initialContent = JSON.parse(
+        editorElement.dataset.initialContent || '""'
+    );
+
+    // Initialize Quill editor.
+    const quill = new Quill("#journal-editor", {
+        theme: "snow",
+        placeholder: "Start writing your technical article...",
+        modules: {
+            toolbar: [
+                [{ header: [1, 2, 3, false] }],
+                ["bold", "italic", "underline", "strike"],
+                [{ list: "ordered" }, { list: "bullet" }],
+                [{ indent: "-1" }, { indent: "+1" }],
+                ["blockquote", "code-block"],
+                ["link", "image"],
+                ["clean"]
+            ]
+        }
+    });
+
+    // Load previously saved content when editing a journal.
+    if (initialContent) {
+        quill.root.innerHTML = initialContent;
+    }
+
+    // Copy editor content into the hidden form field before submission.
+    form.addEventListener("submit", function () {
+        contentInput.value = quill.root.innerHTML;
+    });
+
+});
+</script>
+
+</body>
+</html>

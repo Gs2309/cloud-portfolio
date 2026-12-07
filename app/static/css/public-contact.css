@@ -1,0 +1,182 @@
+
+/* =========================================================
+   PUBLIC CONTACT PAGE
+   Shared light/dark background and theme-aware styling
+   ========================================================= */
+
+.contact-page .main-content {
+    background-color: var(--content-bg);
+    background-image:
+        linear-gradient(var(--content-overlay), var(--content-overlay)),
+        var(--content-background-image);
+    background-size: cover, cover;
+    background-position: center center, center center;
+    background-repeat: no-repeat, no-repeat;
+    background-attachment: fixed, fixed;
+
+    color: var(--text);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* CONTACT SECTION */
+
+.contact-section {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    flex: 1;
+}
+
+/* PAGE HEADING */
+
+.contact-heading {
+    margin-bottom: 35px;
+}
+
+.contact-heading .eyebrow {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.contact-heading h1 {
+    color: var(--text);
+    font-size: clamp(26px, 3vw, 36px);
+    margin: 0 0 12px;
+}
+
+.contact-intro {
+    max-width: 750px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* CONTACT OPTIONS */
+
+.contact-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.contact-option-card {
+    min-width: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 26px;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    transition: transform .2s ease, border-color .2s ease;
+}
+
+.contact-option-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+.contact-option-icon {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    background: var(--content-bg);
+    color: var(--accent);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.contact-option-content {
+    min-width: 0;
+}
+
+.contact-option-content h2 {
+    color: var(--text);
+    font-size: 18px;
+    margin: 0 0 12px;
+}
+
+.contact-option-content p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0 0 22px;
+}
+
+/* CONTACT LINKS */
+
+.contact-option-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.contact-option-link:hover {
+    color: var(--text);
+}
+
+.contact-option-link span {
+    font-size: 17px;
+}
+
+.contact-unavailable {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* EMAIL ADDRESS */
+
+.contact-email {
+    color: var(--text) !important;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0;
+    user-select: text;
+    overflow-wrap: anywhere;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+
+    .contact-page .main-content {
+        padding: 28px 22px;
+        background-attachment: scroll, scroll;
+        background-position: center top, center top;
+    }
+
+    .contact-options {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .contact-page .main-content {
+        padding: 24px 16px;
+    }
+
+    .contact-option-card {
+        padding: 18px;
+        gap: 14px;
+    }
+
+    .contact-option-icon {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+    }
+}

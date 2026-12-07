@@ -1,0 +1,62 @@
+
+{% extends "base.html" %}
+
+{% block title %}Certifications | Gagan's Portfolio{% endblock %}
+{% block body_class %}certifications-page{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/public-certifications.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="certifications-section">
+
+    <div class="certifications-heading">
+        <p class="eyebrow">CREDENTIALS &amp; LEARNING</p>
+        <h1>Certifications &amp; Professional Development</h1>
+        <p class="certifications-intro">
+            A record of professional certifications and ongoing learning
+            across cloud computing, infrastructure and DevOps.
+        </p>
+    </div>
+
+    {% if certifications %}
+    <div class="certifications-grid">
+
+        {% for certification in certifications %}
+        <article class="certification-card">
+
+            {% if certification.certificate_image %}
+            <div class="certification-image">
+                <img
+                    src="{{ url_for('public.certification_image', filename=certification.certificate_image) }}"
+                    alt="{{ certification.name }} certificate"
+                    loading="lazy">
+            </div>
+            {% endif %}
+
+            <div class="certification-details">
+                <h2>{{ certification.name }}</h2>
+
+                {% if certification.issuer %}
+                <p class="certification-issuer">{{ certification.issuer }}</p>
+                {% endif %}
+
+                <span class="certification-status status-{{ certification.status|lower|replace(' ', '-') }}">
+                    {{ certification.status }}
+                </span>
+            </div>
+
+        </article>
+        {% endfor %}
+
+    </div>
+    {% else %}
+    <div class="certifications-empty">
+        <h2>Certifications coming soon</h2>
+        <p>Professional credentials and learning milestones will appear here.</p>
+    </div>
+    {% endif %}
+
+</section>
+{% endblock %}

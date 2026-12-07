@@ -1,0 +1,68 @@
+
+{% extends "base.html" %}
+
+{% block title %}Tech Journals | Portfolio{% endblock %}
+
+{% block body_class %}journals-page{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/public-journals.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="journals-section">
+
+    <div class="journals-heading">
+        <div class="eyebrow">KNOWLEDGE &amp; LEARNING</div>
+        <h1>My Tech Journals</h1>
+        <p class="journals-intro">
+            Technical notes, practical learnings and experiences
+            from cloud infrastructure, DevOps, automation and
+            system administration.
+        </p>
+    </div>
+
+    {% if journals %}
+    <div class="journals-grid">
+
+        {% for journal in journals %}
+        <article class="journal-card">
+
+            <div class="journal-details">
+
+                <div class="journal-date">
+                    {{ journal.created_at.strftime('%d %b %Y') }}
+                </div>
+
+                <h2>{{ journal.title }}</h2>
+
+                <p class="journal-description">
+                    {{ journal.short_description }}
+                </p>
+
+                <a href="{{ url_for('public.journal_detail',
+                                    journal_id=journal.id) }}"
+                   class="journal-link">
+                    Read Journal <span>→</span>
+                </a>
+
+            </div>
+
+        </article>
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+    <div class="journals-empty">
+        <h2>Journals coming soon</h2>
+        <p>
+            I'm working on sharing technical notes and practical
+            experiences here. Please check back soon.
+        </p>
+    </div>
+    {% endif %}
+
+</section>
+{% endblock %}

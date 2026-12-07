@@ -1,0 +1,95 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#071522"/>
+      <stop offset=".5" stop-color="#0b293b"/>
+      <stop offset="1" stop-color="#071522"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.5" fill="#00bce8" opacity=".5"/>
+    </pattern>
+    <linearGradient id="wave" x2="1">
+      <stop stop-color="#00bce8" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#00bce8"/>
+      <stop offset="1" stop-color="#f08027" stop-opacity=".8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#dots)" opacity=".35"/>
+
+  <!-- Circuit traces -->
+  <g fill="none" stroke="#087ba7" stroke-width="2" opacity=".55">
+    <path d="M0 120 H180 L260 40 H480 L540 100 H680"/>
+    <path d="M0 240 H110 L190 160 H350 L420 90"/>
+    <path d="M1600 150 H1450 L1370 70 H1190 L1120 140 H1040"/>
+    <path d="M1600 310 H1500 L1420 230 H1320"/>
+    <path d="M0 500 H130 L220 410 H380"/>
+    <path d="M1600 490 H1480 L1400 410 H1260"/>
+  </g>
+
+  <!-- Circuit connection points -->
+  <g fill="#00c5ed">
+    <circle cx="180" cy="120" r="5"/>
+    <circle cx="480" cy="40" r="5"/>
+    <circle cx="350" cy="160" r="5"/>
+    <circle cx="1370" cy="70" r="5"/>
+    <circle cx="1420" cy="230" r="5"/>
+    <circle cx="220" cy="410" r="5"/>
+    <circle cx="1400" cy="410" r="5"/>
+  </g>
+  <g fill="#f08027">
+    <circle cx="260" cy="40" r="5"/>
+    <circle cx="420" cy="90" r="5"/>
+    <circle cx="1190" cy="70" r="5"/>
+    <circle cx="1500" cy="310" r="5"/>
+  </g>
+
+  <!-- Left infrastructure hexagons -->
+  <g fill="#0a2537" stroke="#0788b8" stroke-width="3" opacity=".9">
+    <path d="M130 270 L185 238 L240 270 L240 334 L185 366 L130 334Z"/>
+    <path d="M270 420 L325 388 L380 420 L380 484 L325 516 L270 484Z"/>
+    <path d="M95 580 L150 548 L205 580 L205 644 L150 676 L95 644Z"/>
+    <path d="M400 235 L455 203 L510 235 L510 299 L455 331 L400 299Z"/>
+  </g>
+
+  <!-- Simple infrastructure symbols -->
+  <g fill="none" stroke="#37c8ed" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M160 300 H210 M160 316 H210 M160 332 H210"/>
+    <rect x="157" y="288" width="57" height="55" rx="5" stroke-width="4"/>
+    <path d="M300 454 H350 M325 429 V479"/>
+    <path d="M122 610 L150 585 L178 610 M150 585 V642"/>
+    <path d="M430 260 H480 M430 280 H480 M430 300 H480"/>
+  </g>
+
+  <!-- Right dotted digital globe -->
+  <circle cx="1320" cy="330" r="225" fill="url(#dots)" opacity=".85"/>
+  <circle cx="1320" cy="330" r="225" fill="none" stroke="#00bce8" stroke-width="2" opacity=".45"/>
+  <ellipse cx="1320" cy="330" rx="105" ry="225" fill="none" stroke="#00bce8" opacity=".4"/>
+  <ellipse cx="1320" cy="330" rx="180" ry="225" fill="none" stroke="#00bce8" opacity=".3"/>
+  <ellipse cx="1320" cy="330" rx="225" ry="85" fill="none" stroke="#00bce8" opacity=".35"/>
+  <ellipse cx="1320" cy="330" rx="225" ry="155" fill="none" stroke="#00bce8" opacity=".3"/>
+
+  <!-- Orbit lines -->
+  <g fill="none" stroke="#00bce8" stroke-width="2" opacity=".55">
+    <ellipse cx="1320" cy="330" rx="280" ry="110" transform="rotate(-25 1320 330)"/>
+    <ellipse cx="1320" cy="330" rx="280" ry="110" transform="rotate(35 1320 330)"/>
+  </g>
+
+  <!-- Digital waves -->
+  <g fill="none" stroke="url(#wave)" stroke-width="3" opacity=".8">
+    <path d="M0 700 C250 560 400 850 650 700 S1100 570 1600 720"/>
+    <path d="M0 740 C250 600 400 890 650 740 S1100 610 1600 760"/>
+    <path d="M0 780 C250 640 400 930 650 780 S1100 650 1600 800"/>
+    <path d="M0 820 C250 680 400 970 650 820 S1100 690 1600 840"/>
+  </g>
+
+  <!-- Orange highlights -->
+  <g fill="#f08027">
+    <circle cx="260" cy="40" r="5"/>
+    <circle cx="455" cy="203" r="5"/>
+    <circle cx="1190" cy="70" r="5"/>
+    <circle cx="1500" cy="310" r="5"/>
+  </g>
+</svg>

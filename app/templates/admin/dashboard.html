@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | GAGAN</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin-dashboard.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <span>GS</span>
+            <button id="sidebar-toggle"
+                    aria-label="Collapse sidebar"
+                    title="Collapse / expand sidebar">‹</button>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('admin.dashboard') }}" class="nav-link active">
+                <span>▦</span>
+                <span class="nav-label">Overview</span>
+            </a>
+
+            <a href="{{ url_for('admin.profile') }}" class="nav-link">
+                <span>♙</span>
+                <span class="nav-label">Profile</span>
+            </a>
+
+            <a href="{{ url_for('admin.skills') }}" class="nav-link">
+                <span>◇</span>
+                <span class="nav-label">Skills</span>
+            </a>
+
+            <a href="{{ url_for('admin.projects') }}" class="nav-link">
+                <span>▤</span>
+                <span class="nav-label">Projects</span>
+            </a>
+
+            <a href="{{ url_for('admin.certifications') }}" class="nav-link">
+                <span>✧</span>
+                <span class="nav-label">Certifications</span>
+            </a>
+
+            <a href="{{ url_for('admin.journals') }}" class="nav-link">
+                <span>▧</span>
+                <span class="nav-label">Tech Journals</span>
+            </a>
+
+
+        </nav>
+
+<div class="sidebar-footer">
+    <a href="/"
+       class="public-site-button"
+       target="_blank"
+       rel="noopener noreferrer"
+       title="Visit Public Website"
+       aria-label="Visit Public Website">
+        🌐
+    </a>
+</div>
+
+    </aside>
+
+    <!-- Main area -->
+    <main class="main-area">
+
+        <!-- Header -->
+        <header class="topbar">
+
+            <div class="page-heading">
+                <h2>Dashboard</h2>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="location-time">
+
+                    <div class="location-display">
+                        <span class="location-icon">◎</span>
+                        <span id="location">Detecting location...</span>
+                    </div>
+
+                    <div class="date-time">
+                        <span id="clock">--:--</span>
+                        <span id="date">Loading date...</span>
+                    </div>
+
+                </div>
+
+                <div class="admin-account">
+                    <span class="admin-avatar">G</span>
+                    <span>Admin</span>
+                </div>
+
+                <a href="{{ url_for('auth.logout') }}" class="logout-link">
+                    Logout
+                </a>
+
+            </div>
+
+        </header>
+
+        <!-- Dashboard content -->
+        <section class="dashboard-content">
+
+            <div class="welcome-section">
+                <h1>Welcome back, Gagan</h1>
+                <p>Manage your professional portfolio from here.</p>
+            </div>
+
+            <!-- Summary cards -->
+            <div class="summary-grid">
+
+                <div class="summary-card">
+                    <span class="card-symbol">▤</span>
+                    <h2>{{ project_count|default(0) }}</h2>
+                    <p>Projects</p>
+                </div>
+
+                <div class="summary-card">
+                    <span class="card-symbol">◇</span>
+                    <h2>{{ skill_count|default(0) }}</h2>
+                    <p>Skills</p>
+                </div>
+
+                <div class="summary-card">
+                    <span class="card-symbol">✧</span>
+                    <h2>{{ certification_count|default(0) }}</h2>
+                    <p>Certifications</p>
+                </div>
+
+            </div>
+
+            <!-- Quick management -->
+            <section class="management-section">
+
+                <h2>Quick Management</h2>
+
+                <div class="management-grid">
+
+                    <a href="{{ url_for('admin.profile') }}" class="management-link">
+                        <span>♙</span>
+                        <div>
+                            <h3>Edit Profile</h3>
+                            <p>Manage your professional information</p>
+                        </div>
+                        <span class="arrow">→</span>
+                    </a>
+
+                    <a href="{{ url_for('admin.skills') }}" class="management-link">
+                        <span>◇</span>
+                        <div>
+                            <h3>Manage Skills</h3>
+                            <p>Update your technical skills</p>
+                        </div>
+                        <span class="arrow">→</span>
+                    </a>
+
+                    <a href="{{ url_for('admin.projects') }}" class="management-link">
+                        <span>▤</span>
+                        <div>
+                            <h3>Manage Projects</h3>
+                            <p>Add and update portfolio projects</p>
+                        </div>
+                        <span class="arrow">→</span>
+                    </a>
+
+                    <a href="{{ url_for('admin.certifications') }}" class="management-link">
+                        <span>✧</span>
+                        <div>
+                            <h3>Certifications</h3>
+                            <p>Manage your certifications</p>
+                        </div>
+                        <span class="arrow">→</span>
+                    </a>
+
+                    <a href="{{ url_for('admin.journals') }}" class="management-link">
+                        <span>▧</span>
+                        <div>
+                            <h3>Manage Journals</h3>
+                            <p>Create and update your technical articles</p>
+                        </div>
+                         <span class="arrow">→</span>
+                    </a>
+                    
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/admin-dashboard.js') }}"></script>
+
+</body>
+</html>
