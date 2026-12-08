@@ -61,14 +61,24 @@ menuToggle?.addEventListener("click", () => {
     menuToggle.setAttribute("aria-expanded", String(open));
 });
 
-// Close the menu after selecting a navigation link.
+// Close after selecting a navigation link.
 navigation?.querySelectorAll(".nav-link").forEach((link) => {
-    link.addEventListener("click", () => {
-        closeMobileMenu();
-    });
+    link.addEventListener("click", closeMobileMenu);
 });
 
-// Close the menu if the screen is resized back to desktop.
+// Close when clicking or tapping outside the menu and hamburger button.
+document.addEventListener("click", (event) => {
+    if (!navigation?.classList.contains("open")) return;
+
+    const clickedInsideNavigation = navigation.contains(event.target);
+    const clickedMenuToggle = menuToggle?.contains(event.target);
+
+    if (!clickedInsideNavigation && !clickedMenuToggle) {
+        closeMobileMenu();
+    }
+});
+
+// Close when resizing back to desktop.
 window.addEventListener("resize", () => {
     if (window.innerWidth > 800) {
         closeMobileMenu();
